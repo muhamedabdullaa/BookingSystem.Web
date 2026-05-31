@@ -1,5 +1,6 @@
 ﻿using DomainLayer.Contracts;
 using DomainLayer.Models;
+using Shared;
 using Shared.ServiceDtos;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace ServiceAbstraction
 		Task<ServiceDto?> UpdateServiceAsync(ServiceDto serviceDto);
 		Task<ServiceDto?> DeleteServiceAsync(int id);
 		Task<ServiceDto?> GetServiceAsync(int serviceId);
-		Task<IEnumerable<ServiceDto>> GetAllServicesAsync();
+		Task<PaginateResult<ServiceDto>> GetAllServicesAsync(ServiceQueryParams queryParams );
 		
 	}
 }

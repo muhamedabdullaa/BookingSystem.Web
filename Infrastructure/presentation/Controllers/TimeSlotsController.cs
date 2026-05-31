@@ -31,7 +31,7 @@ namespace presentation.Controllers
 			var timeSlots = await serviceManager.TimeSlotsService.GetAllTimeSlotsAsync();
 			return Ok(timeSlots);
 		}
-		[HttpGet("id:int")]
+		[HttpGet("{id:int}")]
 		public async Task<ActionResult<TimeSlotDto>> GetService(int id)
 		{
 			var timeSlot = await serviceManager.TimeSlotsService.GetTimeSlotByIdAsync(id);

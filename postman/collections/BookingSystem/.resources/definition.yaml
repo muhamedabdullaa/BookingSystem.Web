@@ -1,0 +1,5 @@
+$kind: collection
+name: BookingSystem
+variables:
+  Token: ""
+  baseUrl: ""

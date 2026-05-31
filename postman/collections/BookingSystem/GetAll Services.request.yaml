@@ -1,0 +1,5 @@
+$kind: http-request
+name: GetAll Services
+url: "{{baseUrl}}/api/service/getall"
+method: GET
+order: 3111860376057402

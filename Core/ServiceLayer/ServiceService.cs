@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using DomainLayer.Contracts;
+using DomainLayer.Exceptions;
 using DomainLayer.Models;
 using ServiceAbstraction;
 using ServiceLayer.Specifications;
+using Shared;
 using Shared.ServiceDtos;
 using System;
 using System.Collections.Generic;
@@ -51,22 +53,24 @@ namespace ServiceLayer
 			return mappedService;
 		}
 
-		public async Task<IEnumerable<ServiceDto>> GetAllServicesAsync()
+		public async Task<PaginateResult<ServiceDto>> GetAllServicesAsync(ServiceQueryParams queryParams)
 		{
-			var spec = new ServiceSpecifications();
+			var spec = new ServiceSpecifications(queryParams);
 			var services = await unitOfWork.GetRepository<Service, int>().GetAllAsync(spec);
-			if (services is null || !services.Any()) return [];
+			var serviceCount = services.Count();
+			if (services is null || !services.Any()) return null!;
 			var mappedServices = mapper.Map<IEnumerable<ServiceDto>>(services);
 			
-			return mappedServices;
+			return new PaginateResult<ServiceDto>(queryParams.PageIndex,queryParams.PageSize,serviceCount,mappedServices);
 		}
 
 		public async Task<ServiceDto?> GetServiceAsync(int serviceId)
 		{
 			var spec = new ServiceSpecifications(serviceId);
 			var service = await unitOfWork.GetRepository<Service, int>().GetByIdAsync(spec);
+			if (service is null)  throw new ServiceNotFoundException(serviceId);
 			var mappedService = mapper.Map<ServiceDto>(service);
-			if (mappedService is null) throw new Exception("Service Not Found");
+		
 			return mappedService;
 		}
 

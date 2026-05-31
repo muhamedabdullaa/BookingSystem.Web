@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
+using Shared;
 using Shared.ServiceDtos;
 using System;
 using System.Collections;
@@ -30,9 +31,9 @@ namespace presentation.Controllers
 		}
 		
 		[HttpGet("GetAll")]
-		public async Task<ActionResult<IEnumerable<ServiceDto>>> GetAll()
+		public async Task<ActionResult<PaginateResult<ServiceDto>>> GetAll([FromQuery]ServiceQueryParams queryParams)
 		{
-			var services = await serviceManager.Service.GetAllServicesAsync();
+			var services = await serviceManager.Service.GetAllServicesAsync(queryParams);
 			return Ok(services);
 
 		}

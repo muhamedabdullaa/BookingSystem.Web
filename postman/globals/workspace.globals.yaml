@@ -1,0 +1,8 @@
+name: Globals
+values:
+  - key: baseUrl
+    value: ''
+    enabled: false
+  - key: Token
+    value: ''
+    enabled: false

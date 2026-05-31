@@ -1,0 +1,13 @@
+$kind: http-request
+name: GetBooking
+url: "{{baseUrl}}/api/booking"
+method: GET
+headers:
+  - key: ""
+    value: ""
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{Token}}"
+order: 1775998114625

@@ -19,7 +19,19 @@ namespace Persistence
 			{
 				Query = Query.Where(spec.Criteria);
 			}
-			if(spec.IncludeExpressions is not null && spec.IncludeExpressions.Count > 0)
+			if(spec.OrderByAsc is not null)
+			{
+				Query = Query.OrderBy(spec.OrderByAsc);
+			}
+		    if (spec.OrderByDesc is not null)
+			{
+				Query = Query.OrderByDescending(spec.OrderByDesc);
+			}
+			if (spec.IsPaginated)
+			{
+				Query = Query.Skip(spec.Skip).Take(spec.Take);
+			}
+			if (spec.IncludeExpressions is not null && spec.IncludeExpressions.Count > 0)
 			{
 				//foreach(var expression in spec.IncludeExpressions)
 				//{

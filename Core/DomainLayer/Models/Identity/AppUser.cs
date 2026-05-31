@@ -12,6 +12,6 @@ namespace DomainLayer.Models.Identity
 	{
 		
 		public string FullName { get; set; } = null!;
-		public DateOnly DateOfBirth { get; set; }
+		
 	}
 }

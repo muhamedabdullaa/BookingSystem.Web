@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: ""
+
+localResources:
+  specs:
+    - ..\BookingSystem.Web\obj\Debug\net8.0\EndpointInfo\BookingSystem.Web.json
